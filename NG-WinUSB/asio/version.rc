@@ -1,0 +1,26 @@
+#include <winver.h>
+#include "release_version.h"
+1 VERSIONINFO
+FILEVERSION EMU_FILE_VERSION
+PRODUCTVERSION EMU_FILE_VERSION
+FILEOS VOS_NT_WINDOWS32
+#ifdef EMU_ASIO_DLL
+FILETYPE VFT_DLL
+#else
+FILETYPE VFT_APP
+#endif
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "ProductName", "E-MU 0404 NG WinUSB\0"
+   VALUE "ProductVersion", EMU_FILE_STRING
+   VALUE "FileVersion", EMU_FILE_STRING
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x0409, 1200
+ END
+END

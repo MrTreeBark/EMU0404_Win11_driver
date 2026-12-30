@@ -1,0 +1,8 @@
+/NG-WinUSB/build/
+/NG-WinUSB/artifacts/
+*.dmp
+*.log
+*.wav
+*.pdb
+.vs/
+*.user

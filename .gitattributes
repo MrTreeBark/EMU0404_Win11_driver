@@ -1,0 +1,4 @@
+* text=auto
+/sources/AudioNG/** -text -whitespace
+/NG-WinUSB/installer/licenses/** -text -whitespace
+/NG-WinUSB/windows/emu-uac1/LICENSE.txt -text -whitespace

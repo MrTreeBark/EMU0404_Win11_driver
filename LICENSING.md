@@ -1,0 +1,29 @@
+# Lizenzen und Freigabecheck
+
+Stand 30.12.2026. Diese technische Prüfung beschreibt die ausgewählten Quellen und die Inhalte des Installers. Sie kann weder die Rechtekette der Beitragenden noch individuelle Verträge des Herausgebers verbindlich klären.
+
+## Was weitergegeben werden soll
+
+| Bestandteil | Herkunft und Einordnung | Umsetzung |
+|---|---|---|
+| NG-Taktlogik, ASIO und eigene Windows-Anpassungen | [AudioNG d9bb627](https://github.com/bouncyball-git/Emu-USB-Audio-NG/blob/d9bb627c489cb971e03391e24f334b8738e7aa57/LICENSE), Copyright 2026 bouncyball. Die Dateiheader erlauben GPL-3.0-or-later. | Die benötigten Originaldateien bleiben unverändert unter `sources/AudioNG`. `prepare.py` erzeugt die geänderten Teile. Lizenz, datierte Änderungen und Buildskripte sind enthalten. |
+| Control Panel, Installer, Gerätehelfer, ASIO-Anbindung der Brücke | Projektcode, vorgesehen unter GPL-3.0-or-later. Die Anbindung verwendet AudioNG-Header. | Als Teil des vollständigen Quellstands herausgeben. Vor der ersten öffentlichen Freigabe bestätigen, dass der Herausgeber alle nötigen Rechte an den eigenen Beiträgen hat. |
+| ASIO-Schnittstellendefinitionen | Der [ABI-Header aus AudioNG](https://github.com/bouncyball-git/Emu-USB-Audio-NG/blob/d9bb627c489cb971e03391e24f334b8738e7aa57/windows/asio/asio_sdk.h) erklärt die Typen selbst. Die Include-Liste des Builds enthält keine separaten Steinberg-SDK-Header. | Keine SDK-Dateien oder Steinberg-Logos beilegen. ASIO als Marke von Steinberg Media Technologies GmbH kennzeichnen. Produkt- und Markennutzung vor dem Release separat gegen die [Herstellerhinweise](https://www.steinberg.net/developers/) prüfen. Die [SDK-FAQ](https://forums.steinberg.net/t/asio-sdk-proprietary-licensing-faq/1044024) behandelt proprietäre SDK-Nutzung. Sie klärt den Einsatz einer eigenständigen ABI-Deklaration nicht abschließend. |
+| Virtuelles USB-Audio und USB/IP-Server | [Virtual-Cables 8a819c2](https://github.com/tarekwasfy01/Virtual-Cables/blob/8a819c29971d30a73955178ac8a3aac00b1a5230/LICENSE.txt), BSD-2-Clause, Copyright 2026 Tarek Wasfy and AI. | Originalhinweise, Bedingungen und Haftungsausschluss in `LICENSE.txt` und `licenses/Virtual-Cables.txt` beibehalten, auch beim Binärdownload. Änderungen sind in `NOTICE.txt` genannt. |
+| Go-Laufzeit und Standardbibliothek | [Go](https://go.dev/LICENSE), BSD-3-Clause. `go list -deps` enthält auch `vendor/golang.org/x/net/dns/dnsmessage`. | Die mitgelieferten Go- und x/net-Lizenz- und Patenttexte stehen unter `licenses` und im Setup. Die Originalhinweise bleiben erhalten. Keine Werbung mit Namen der Beitragenden oder Google. |
+| USBip 0.9.8.1 x64 | [usbip-win2](https://github.com/vadimgrn/usbip-win2/blob/v.0.9.8.1/LICENSE.txt), BSD-2-Clause für das Projekt. Das externe Installationspaket umfasst weitere Dateien. | Keine USBip-Binaries, Treiber, Zertifikate oder Setup-Dateien im Release. Für WDM auf das geprüfte [Originalrelease](https://github.com/vadimgrn/usbip-win2/releases/tag/v.0.9.8.1) verweisen. Den Lizenzstatus seiner enthaltenen Fremdkomponenten bei einer späteren Bündelung separat prüfen. |
+| Microsoft-Komponenten | Windows stellt WinUSB und die USB-Audioklasse. MSVC-Runtime ist statisch eingebunden. Für die verwendete Edition sind die [Microsoft-Verteilungsbedingungen](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) relevant. | Keine Windows-Systemdateien, SDKs oder VC-Redistributable-Installer beilegen. Die Berechtigung für die konkrete Build-Tools-Installation vor Veröffentlichung nachweisen. |
+
+## GPL beim Release
+
+Die [GPLv3, Abschnitte 4 bis 6](https://gcc.gnu.org/onlinedocs/libstdc%2B%2B/manual/appendix_gpl.html) verlangt beim Vertrieb einer geänderten Fassung unter anderem die Erhaltung der einschlägigen Hinweise sowie deutliche Änderungsvermerke mit Datum. Beim Online-Vertrieb von Binärdateien den zugehörigen vollständigen Quellstand über denselben Downloadort ohne zusätzliche Kosten anbieten. Der vorbereitete Weg ist ein gemeinsames GitHub-Release mit Windows-ZIP, Quell-ZIP und SHA-256-Datei. Ein Link allein auf die unveränderte AudioNG-Vorlage würde die Änderungen und Buildanweisungen nicht abdecken.
+
+`LICENSE` enthält den unveränderten GPLv3-Text. `NOTICE.txt` beschreibt die Anpassungen und Originalautoren. Anders lizenzierte Bestandteile behalten ihre Hinweise. Der Installer zeigt die Texte schon vor der Installation an. Die [GitHub-Lizenzanzeige](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) ist eine Orientierungshilfe. Die maßgeblichen Einzeltexte im Quellbaum bleiben erhalten.
+
+## Vor dem Veröffentlichen
+
+- Nur den freigegebenen Quellbaum und die daraus erzeugten Pakete verwenden. Ausgeschlossen sind Creative-Pakete, Firmware, Kernel-Treiber, Soundbibliotheken, DAW-Dateien, private Kalibrierungen, Geräteinstanzen, Protokolle und Dumps. Auch der alte AudioNG-Kerneltreiber, ACX-Beispielcode und r8brain werden für diesen Build nicht eingebunden.
+- Projektname und Kennzeichnung als unabhängige Community-Arbeit prüfen. Keine Aussagen über eine Zertifizierung durch Creative, Microsoft oder Steinberg. Signierung und Lizenz sind verschiedene Fragen. Das Setup ist unsigniert.
+- Die virtuelle USB-Kennung FFFF:E404 ist eine lokale experimentelle Kennung. Vor einer breiten Freigabe Konflikte und die Berechtigung für die verwendete Kennung klären.
+- Quellarchiv neu extrahieren, auf einem zweiten Rechner bauen und Installation sowie Entfernung mit und ohne Windows-Brücke prüfen. Vor Freigabe besonders Gerätebindung, Standby, Hotplug und Windows-Standardgeräte dokumentieren.
+- Den geprüften Commit taggen und die exakten Quellen zusammen mit dem daraus gebauten Windows-Paket bereitstellen. Keine persönlichen Messwerte in den Standardzustand übernehmen.

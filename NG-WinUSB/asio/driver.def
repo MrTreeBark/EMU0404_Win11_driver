@@ -1,0 +1,4 @@
+LIBRARY emu0404_winusb_asio
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE
