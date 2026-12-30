@@ -2,17 +2,18 @@
 
 [Installation](#installation) · [Aufnahmepraxis](#aufnahmepraxis) · [Fehlersuche](#fehlersuche) · [Teststand](#teststand)
 
-**0404 NG** bringt die E-MU 0404 USB unter Windows 11 x64 in die DAW und auf Wunsch in die Windows-Soundeinstellungen. ASIO-Anwendungen in 32 und 64 Bit greifen über Microsoft WinUSB auf das Interface zu. Das Control Panel steuert den Aufnahmemix, die Geräteparameter und die Latenzkorrektur.
+**0404 NG** · ASIO für 32 und 64 Bit, Control Panel sowie optional Windows-Audio und MIDI. Unabhängiges Projekt auf Basis von [Emu-USB-Audio-NG von bouncyball](https://github.com/bouncyball-git/Emu-USB-Audio-NG/tree/d9bb627c489cb971e03391e24f334b8738e7aa57).
 
-Unabhängiges Community-Projekt auf Basis von [Emu-USB-Audio-NG von bouncyball](https://github.com/bouncyball-git/Emu-USB-Audio-NG/tree/d9bb627c489cb971e03391e24f334b8738e7aa57). Kein Windows-Testmodus, kein eigenes Stammzertifikat und kein Creative-Treiber erforderlich. Das Setup ist unsigniert. Die optionale Windows-Integration benötigt einen separat installierten USB/IP-Treiber.
+Das Setup ist unsigniert. Die USB-Verbindung benötigt weder ein eigenes Stammzertifikat noch einen Creative-Treiber. Nur die optionalen Windows-Brücken benötigen einen separaten USB/IP-Treiber.
 
-## Warum dieses Projekt entstanden ist
+## Projektziel
 
-Wir wollten eine E-MU 0404 USB unter Windows 11 weiter für Aufnahmen nutzen, **ohne den Windows-Testmodus einschalten zu müssen**. Der ursprüngliche AudioNG-Weg benötigte dafür in unserem Aufbau einen eigenen, testsignierten USB-Kerneltreiber. 0404 NG verwendet für die physische Verbindung stattdessen den von Microsoft mitgelieferten Treiber `WinUSB.sys`. Die Windows-Prüfung für Kerneltreiber bleibt aktiv.
+Aufnahme und Wiedergabe mit der E-MU 0404 USB unter Windows 11 x64 **ohne Testmodus**. Der ursprüngliche AudioNG-Treiber benötigte im Testaufbau einen testsignierten USB-Kerneltreiber. 0404 NG verwendet den Windows-Treiber `WinUSB.sys`. Die Signaturprüfung für Kerneltreiber bleibt aktiv.
 
-## Wie die WinUSB-Brücke funktioniert
+## WinUSB-Brücke
 
-WinUSB gibt unserem Programm Zugriff auf die USB-Schnittstellen der 0404. Die E-MU spricht darüber weiterhin ihr eigenes Protokoll. Unser Code im Benutzerprozess übernimmt das Starten der Streams, die Übertragung der Audiopakete und die Anpassung der Wiedergabe an das Taktfeedback der Hardware. Erst die ASIO-Treiber und die optionalen Windows-Brücken machen diese Daten für Anwendungen nutzbar.
+- **USB-Zugriff** · Microsoft WinUSB bindet die Gerätefunktion `MI_00` ein.
+- **Streaming** · 0404 NG implementiert das Geräteprotokoll im Benutzerprozess. Der Prozess startet die Streams, überträgt Audiopakete und passt die Wiedergabe an das Taktfeedback der E-MU an.
 
 ```text
 E-MU 0404 USB <-> Microsoft WinUSB <-> 0404 NG
@@ -40,7 +41,7 @@ Bei der Entwicklung lief Windows 11 Pro x64, Version 26H2, Build 26300.10253. Di
 
 [Speicherintegrität](https://learn.microsoft.com/de-de/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity) ist eine Funktion der Kernisolierung. Sie ist von der BitLocker-Laufwerksverschlüsselung unabhängig. Das Projekt ändert keine dieser Systemeinstellungen. Der Betrieb mit aktivem Secure Boot oder aktiver Speicherintegrität ist auf diesem Testsystem noch nicht bestätigt.
 
-## Welches Gerät auswählen?
+## Geräteprofile
 
 | Anwendung | Auswahl | Eingang → Ausgang | Abtastraten in kHz |
 |---|---|---|---|
