@@ -24,7 +24,7 @@ function Add-Row([string]$table){
  $records[$table].Add(($args -join "`t"))
 }
 New-Table Property Property 'Property:s72 Value:l0'
-New-Table Directory Directory 'Directory:s72 Directory_:S72 DefaultDir:l255'
+New-Table Directory Directory 'Directory:s72 Directory_Parent:S72 DefaultDir:l255'
 New-Table Feature Feature 'Feature:s38 Feature_Parent:S38 Title:L64 Description:L255 Display:I2 Level:i2 Directory_:S72 Attributes:i2'
 New-Table Component Component 'Component:s72 ComponentId:S38 Directory_:s72 Attributes:i2 Condition:S255 KeyPath:S72'
 New-Table FeatureComponents 'Feature_ Component_' 'Feature_:s38 Component_:s72'
@@ -34,6 +34,9 @@ New-Table Registry Registry 'Registry:s72 Root:i2 Key:l255 Name:L255 Value:L0 Co
 New-Table Shortcut Shortcut 'Shortcut:s72 Directory_:s72 Name:l128 Component_:s72 Target:s72 Arguments:S255 Description:L255 Hotkey:I2 Icon_:S72 IconIndex:I2 ShowCmd:I2 WkDir:S72'
 New-Table Upgrade 'UpgradeCode VersionMin VersionMax Language Attributes' 'UpgradeCode:s38 VersionMin:S20 VersionMax:S20 Language:S255 Attributes:i4 Remove:S255 ActionProperty:s72'
 New-Table LaunchCondition Condition 'Condition:s255 Description:l255'
+# AppSearch queries this table even for raw registry searches. No rows:
+# a matching Signature row would turn a registry lookup into a file search.
+New-Table Signature Signature 'Signature:s72 FileName:s255 MinVersion:S20 MaxVersion:S20 MinSize:I4 MaxSize:I4 MinDate:I4 MaxDate:I4 Languages:S255'
 New-Table RegLocator Signature_ 'Signature_:s72 Root:i2 Key:s255 Name:S255 Type:I2'
 New-Table AppSearch 'Property Signature_' 'Property:s72 Signature_:s72'
 New-Table InstallExecuteSequence Action 'Action:s72 Condition:S255 Sequence:I2'

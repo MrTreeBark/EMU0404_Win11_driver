@@ -51,6 +51,16 @@ $db=Invoke-MsiObject $engine OpenDatabase @($msi,0)
 try{
  $sum=Invoke-MsiObject $db SummaryInformation @(0) GetProperty
  Assert-Package ((Invoke-MsiObject $sum Property @(7) GetProperty) -eq 'x64;1033') 'Architecture'
+ $view=Invoke-MsiObject $db OpenView @('SELECT Directory, Directory_Parent, DefaultDir FROM Directory')
+ Invoke-MsiObject $view Execute @()
+ Invoke-MsiObject $view Close @()
+ [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($view)
+ # Validate the AppSearch query independently of the schema generator.
+ $view=Invoke-MsiObject $db OpenView @('SELECT FileName, MinVersion, MaxVersion, MinSize, MaxSize, MinDate, MaxDate, Languages FROM Signature')
+ Invoke-MsiObject $view Execute @()
+ Assert-Package ($null -eq (Invoke-MsiObject $view Fetch @())) 'Raw registry searches require an empty Signature table'
+ Invoke-MsiObject $view Close @()
+ [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($view)
  foreach($name in $schema.Keys){
   $view=Invoke-MsiObject $db OpenView @("SELECT * FROM $name")
   Invoke-MsiObject $view Execute @()
@@ -62,7 +72,7 @@ try{
   }
   Invoke-MsiObject $view Close @()
   [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($view)
-  $expected=$records[$name]|Select-Object -Skip 3
+  $expected=@($records[$name]|Select-Object -Skip 3)
   Assert-Package (!(Compare-Object @($expected) @($rows) -CaseSensitive)) "Table $name"
  }
 }finally{
