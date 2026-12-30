@@ -2,18 +2,22 @@
 
 [Deutsch](../README.md) · [User guide](Guide.en.md) · [Test matrix](../TESTING.md) · [ko-fi.com/mrtreebark](https://ko-fi.com/mrtreebark) · [☕ Quick tip](https://ko-fi.com/mrtreebark/donate)
 
-**0404 NG · 7.0.0-beta.3** · Windows 11 x64 · 32-bit and 64-bit ASIO · Optional Windows audio and MIDI
+**[Download 0404 NG · Beta 3](https://github.com/MrTreeBark/EMU0404_Win11_driver/releases/tag/v7.0.0-beta.3)** · Windows 11 x64 · 32-bit and 64-bit ASIO · Optional Windows audio and MIDI
+
+![0404 NG control panel with four recording sources, ASIO routing matrix and hardware controls](images/mix.png)
+
+*Control panel with simulated levels and sample latency measurements.*
 
 ## Project scope
 
 Recording and playback on the **E-MU 0404 USB without Windows Test Mode**. Microsoft's built-in `WinUSB.sys` driver handles USB access. Windows continues to enforce kernel-mode code integrity. No Creative driver or custom root certificate is required.
 
-![The E-MU 0404 USB connects to 0404 NG through WinUSB. ASIO connects directly. Windows audio and MIDI use local USB/IP.](images/winusb.png)
-
 - **WinUSB bridge** · The user-mode transport controls streaming and adjusts playback to the hardware clock feedback.
 - **ASIO** · At 48 kHz, Mix and Studio support up to four concurrent clients in total. Other sample rates and the Digital profile require exclusive access.
 - **Windows audio and MIDI** · Optional bridges use local USB/IP (`127.0.0.1`). ASIO works independently.
-- **[Control panel](Guide.en.md#mixer-and-control-panel)** · Recording matrix, levels, clock source and latency compensation. [Preview](images/mix.png)
+- **[Control panel](Guide.en.md#mixer-and-control-panel)** · Recording matrix, levels, clock source and latency compensation.
+
+![The E-MU 0404 USB connects to 0404 NG through WinUSB. ASIO connects directly. Windows audio and MIDI use local USB/IP.](images/winusb.png)
 
 ## Device profiles
 

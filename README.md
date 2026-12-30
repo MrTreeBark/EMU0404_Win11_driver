@@ -2,18 +2,22 @@
 
 [English](docs/README.en.md) · [Handbuch](docs/Handbuch.md) · [Testmatrix](TESTING.md) · [ko-fi.com/mrtreebark](https://ko-fi.com/mrtreebark) · [☕ Trinkgeld geben](https://ko-fi.com/mrtreebark/donate)
 
-**0404 NG · 7.0.0-beta.3** · Windows 11 x64 · ASIO für 32 und 64 Bit · Windows-Audio und MIDI optional
+**[0404 NG · Beta 3 herunterladen](https://github.com/MrTreeBark/EMU0404_Win11_driver/releases/tag/v7.0.0-beta.3)** · Windows 11 x64 · ASIO für 32 und 64 Bit · Windows-Audio und MIDI optional
+
+![0404 NG Control Panel mit vier Aufnahmequellen, ASIO-Matrix und Hardwaresteuerung](docs/images/mix.png)
+
+*Control Panel mit simulierten Pegeln und Beispielwerten für die Latenzkorrektur.*
 
 ## Projektziel
 
 Die E-MU 0404 USB unter Windows 11 **ohne Testmodus** für Aufnahme und Wiedergabe nutzen. Der Windows-Treiber `WinUSB.sys` übernimmt den USB-Zugriff. Die Signaturprüfung für Kerneltreiber bleibt aktiv. Der Betrieb erfordert weder einen Creative-Treiber noch ein eigenes Stammzertifikat.
 
-![Die E-MU 0404 USB kommuniziert über WinUSB mit 0404 NG. ASIO greift direkt darauf zu, Windows-Audio und MIDI über lokales USB/IP.](docs/images/winusb.png)
-
 - **WinUSB-Brücke** · 0404 NG steuert die Streams im Benutzerprozess und passt die Wiedergabe an das Taktfeedback der E-MU an.
 - **ASIO** · Mix und Studio unterstützen bei 48 kHz insgesamt bis zu vier gleichzeitige Clients. Andere Abtastraten und das Digitalprofil belegen das Gerät exklusiv.
 - **Windows-Audio und MIDI** · Optionale Brücken über lokales USB/IP (`127.0.0.1`). ASIO funktioniert unabhängig davon.
-- **[Control Panel](docs/Handbuch.md#control-panel)** · Aufnahmematrix, Pegel, Taktquelle und Latenzkorrektur. [Vorschau](docs/images/mix.png)
+- **[Control Panel](docs/Handbuch.md#control-panel)** · Aufnahmematrix, Pegel, Taktquelle und Latenzkorrektur.
+
+![Die E-MU 0404 USB kommuniziert über WinUSB mit 0404 NG. ASIO greift direkt darauf zu, Windows-Audio und MIDI über lokales USB/IP.](docs/images/winusb.png)
 
 ## Geräteprofile
 
