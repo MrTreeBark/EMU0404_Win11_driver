@@ -4,6 +4,8 @@
 
 **[0404 NG · Beta 3 herunterladen](https://github.com/MrTreeBark/EMU0404_Win11_driver/releases/tag/v7.0.0-beta.3)** · Windows 11 x64 · ASIO für 32 und 64 Bit · Windows-Audio und MIDI optional
 
+Der ASIO-Kern und die USB-Taktberechnung von 0404 NG basieren auf [Emu-USB-Audio-NG](https://github.com/bouncyball-git/Emu-USB-Audio-NG) von **[bouncyball](https://github.com/bouncyball-git)**.
+
 ![0404 NG Control Panel mit vier Aufnahmequellen, ASIO-Matrix und Hardwaresteuerung](docs/images/mix.png)
 
 *Control Panel mit simulierten Pegeln und Beispielwerten für die Latenzkorrektur.*
@@ -18,6 +20,8 @@ Die E-MU 0404 USB unter Windows 11 **ohne Testmodus** für Aufnahme und Wiederga
 - **[Control Panel](docs/Handbuch.md#control-panel)** · Aufnahmematrix, Pegel, Taktquelle und Latenzkorrektur.
 
 ![Die E-MU 0404 USB kommuniziert über WinUSB mit 0404 NG. ASIO greift direkt darauf zu, Windows-Audio und MIDI über lokales USB/IP.](docs/images/winusb.png)
+
+Ein [Trinkgeld über Ko-fi](https://ko-fi.com/mrtreebark/donate) unterstützt die Weiterentwicklung von 0404 NG.
 
 ## Geräteprofile
 
