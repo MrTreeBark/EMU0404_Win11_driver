@@ -219,6 +219,17 @@ internal sealed class Desk {
  }
  [DllImport("emu0404_winusb_asio.dll",ExactSpelling=true)]
  static extern int EmuHealth([Out]int[] data,int count);
+ [DllImport("emu0404_winusb_asio.dll",ExactSpelling=true)]
+ static extern int EmuMidiState([Out]uint[] data,int count);
+ readonly uint[] midi=new uint[3];
+ string midiDetails="";
+ void ShowMidi(int state){
+  var badge=At<TextBlock>("Midi");
+  badge.Text=state==2?"MIDI aktiv":state==1?"MIDI wartet":state==0?"MIDI aus":"MIDI ?";
+  badge.Foreground=state==2&&midi[2]==0?teal:state==0?dim:amber;
+  midiDetails=state>0?String.Format("USB-MIDI   ·   Eingang {0}   ·   Ausgang {1}   ·   Überläufe {2}",midi[0],midi[1],midi[2]):"";
+  badge.ToolTip=state>0?midiDetails:"Bei installierter Windows-Brücke im Startmenü unter 0404 NG MIDI starten.";
+ }
  readonly int[] counters=new int[20];
  int polls;
  string Summary(){
@@ -239,6 +250,7 @@ internal sealed class Desk {
    uint delta=unchecked((uint)(Environment.TickCount-c[7]));
    message+="\n\n"+DateTime.Now.AddMilliseconds(-1.0*delta).ToString("HH:mm:ss")+"   ·   "+why[reason];
   }
+  if(midiDetails.Length!=0)message+="\n\n"+midiDetails;
   return message;
  }
  void Report(){
@@ -424,7 +436,7 @@ internal sealed class Desk {
   if(querying)return;
   querying=true;var a=new int[31];
   try{
-   if((polls++%8)==0)EmuHealth(counters,counters.Length);
+   if((polls++%8)==0){EmuHealth(counters,counters.Length);ShowMidi(EmuMidiState(midi,midi.Length));}
    int mode=action==0?EmuPanelState(0,a,a.Length):await Task.Run(delegate{return EmuPanelState(action,a,a.Length);});
    if(mode==0 && action==0){
     if(lastMode==2){ShowState(0,a);return;}
@@ -494,6 +506,10 @@ internal sealed class Desk {
   saved=new int[]{0x40095,0,-60,-25,-25};Apply(saved);
   ShowState(2,new[]{48000,1,10,minus20,6800,3000000,2333000,0,usbOnly?1:2,0,1,0,0,0,804,minus20,6850,3000000,2333000,2900000,2200000,0,0,0,usbOnly?0:2,102});
   root.UpdateLayout();
+  midi[0]=25;midi[1]=38;
+  ShowMidi(2);
+  if(!Summary().Contains("Ausgang 38") || At<TextBlock>("Midi").Text!="MIDI aktiv")throw new Exception("MIDI counters");
+  if(usbOnly)ShowMidi(0);
   if(digital){
    ShowState(2,new[]{96000,0,15,minus20,0,1234567,2000000,0,1,0,1,96000,1,0,804,0,0,0,0,0,0,0,0,0,0,0,4,4200000,3800000,minus20,minus20});
    root.UpdateLayout();

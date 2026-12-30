@@ -12,13 +12,14 @@ Der ASIO-Kern und die USB-Taktberechnung basieren auf [Emu-USB-Audio-NG von boun
 | E-MU 0404 Studio | Analog A und B, Main L und R. Mehrclientbetrieb bei 48 kHz, sonst exklusiv | 44,1 · 48 · 88,2 · 96 · 176,4 · 192 |
 | E-MU 0404 Digital | Analog und S/PDIF mit je vier direkten Ein- und Ausgängen, exklusiv, experimentell | 44,1 · 48 · 88,2 · 96 |
 | Windows-Audio | Stereoaufnahme A/B und Stereowiedergabe über die optionale WDM-/WASAPI-Brücke | 48 |
+| E-MU 0404 MIDI | Ein MIDI-Eingang und ein MIDI-Ausgang, je 16 Kanäle, experimentell | unabhängig |
 
-**Beta-Status.** Der Digitalpfad wurde mit simulierten Audiopaketen geprüft. Die Bestätigung an koaxialen und optischen Kabeln steht aus. Die erste Installation, Wartung und Entfernung des MSI-Pakets müssen noch auf einem separaten Testsystem erprobt werden. Vor Produktivaufnahmen auch hohe Studio-Raten auf Aussetzer prüfen.
+**Beta-Status.** Der Digitalpfad wurde mit simulierten Audiopaketen geprüft. Die Bestätigung an koaxialen und optischen Kabeln steht aus. Der MIDI-Transport ist mit einer USB-Simulation geprüft. Die Windows-Erkennung und der physische DIN-Rundlauf sind offen. Die erste Installation, Wartung und Entfernung des MSI-Pakets müssen noch auf einem separaten Testsystem erprobt werden. Vor Produktivaufnahmen auch hohe Studio-Raten auf Aussetzer prüfen.
 
 ## Installation und Wartung
 
 1. Das Windows-ZIP vollständig entpacken. Audioanwendungen, Panel und eine laufende 0404-Brücke schließen. Das Interface darf während der Softwareinstallation getrennt bleiben.
-2. Die enthaltene Setup-EXE öffnen. ASIO für 32 und 64 Bit sowie das Control Panel sind enthalten. Bei Bedarf Windows-Audio oder das experimentelle Digitalprofil auswählen. Erst die Aktion im Fenster fordert Administratorrechte an.
+2. Die enthaltene Setup-EXE öffnen. ASIO für 32 und 64 Bit sowie das Control Panel sind enthalten. Bei Bedarf die Option **Windows-Audio und MIDI** oder das experimentelle Digitalprofil auswählen. Erst die Aktion im Fenster fordert Administratorrechte an.
 3. Die USB-Zuordnung separat prüfen. Das Panel lässt sich aus dem Startmenü aufrufen. Die DAW nach dem ersten Einrichten neu starten.
 4. Zum Ändern der Komponenten oder Reparieren dasselbe Setup erneut starten. Für Updates das neue Paket öffnen. Die Auswahl der installierten Komponenten wird vorgeschlagen. Eine andere Installation mit denselben ASIO-Einträgen zuerst mit deren eigener Deinstallation entfernen.
 5. Über **Einstellungen → Apps → Installierte Apps** oder das Setup der aktuellen Version deinstallieren. Die USB-Zuordnung, persönliche Einstellungen und separat installierte Abhängigkeiten bleiben erhalten.
@@ -40,6 +41,15 @@ Im entpackten Windows-Paket mit PowerShell 7 x64 prüfen.
 Die optionale Brücke benötigt [usbip-win2 für x64](https://github.com/vadimgrn/usbip-win2/releases/tag/v.0.9.8.1) mit UDE und Filter. Das externe Setup kann USB-Hubs neu starten. Vorher Arbeit speichern und USB-Laufwerke sicher trennen. 0404 NG installiert diesen Filter nicht. Die Vorprüfung erkennt die Programmdateien im Standardordner und die beiden Dienste. Sie garantiert keine Kompatibilität mit anderen Client-Versionen.
 
 Im Startmenü unter **0404 NG Windows Audio** starten oder stoppen. Die Brücke arbeitet im Benutzerkonto über die lokale Adresse 127.0.0.1 auf Port 32404. Windows kann beim ersten Verbinden die Standardgeräte ändern. Das Paket legt keinen Autostart an.
+
+## MIDI nutzen
+
+1. Im Setup **Windows-Audio und MIDI** auswählen. Beide Funktionen verwenden den separat installierten USB/IP-Client. Die Startmenü-Einträge sind unabhängig. Für MIDI muss kein Windows-Audiostream laufen.
+2. **0404 NG MIDI - Start** öffnen. Erst dann in der DAW die MIDI-Anschlüsse neu suchen. Der vorgesehene Portname lautet **E-MU 0404 MIDI**. Für eine Tastatur den MIDI-Ausgang des Instruments mit MIDI IN der 0404 verbinden. Für ein externes Instrument MIDI OUT der 0404 an dessen Eingang anschließen.
+3. Das Control Panel zeigt den Status des USB-MIDI-Transports. Bei „MIDI wartet“ ist die Verbindung zur Hardware noch offen. Die Diagnose zählt USB-MIDI-Ereignisse und Pufferüberläufe. Ein aktiver USB-Transport allein bestätigt noch keine vollständige Windows-Erkennung.
+4. Zum Beenden **0404 NG MIDI - Stop** verwenden. Der Port startet nicht automatisch. Das Beenden von Windows-Audio hat einen eigenen Menüeintrag.
+
+Der MIDI-Dienst verwendet USB-MIDI 1.0 und überträgt Ereignisse auf Kabel 0. Die lokale USB/IP-Verbindung nutzt 127.0.0.1 auf Port 32405. Während eines Audiostreams verwendet MIDI die geöffnete WinUSB-Verbindung des Audioprozesses. Ohne Audiostream übernimmt die MIDI-Brücke die Schnittstelle. Beim Wechsel des USB-Besitzers, beim Abziehen und beim Wiederanlauf kann es eine Lücke geben. Laufende Noten oder SysEx-Übertragungen vorher beenden. Im Fehlerfall die Panic-Funktion der DAW oder des Instruments verwenden. Ausstehende Ereignisse werden beim Wechsel verworfen.
 
 ## Mit der DAW aufnehmen
 

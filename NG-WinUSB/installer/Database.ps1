@@ -52,7 +52,7 @@ Add-Row Directory Native ProgramFiles64Folder '0404NG|0404 NG'
 Add-Row Directory Client ProgramFilesFolder '0404NG|0404 NG'
 Add-Row Feature Core '' 'ASIO and Control Panel' '' 1 1 '' 16
 Add-Row Feature Digital '' 'ASIO 4x4 (experimental)' '' 2 2 '' 0
-Add-Row Feature WindowsAudio '' 'Windows Audio' '' 3 2 '' 0
+Add-Row Feature WindowsAudio '' 'Windows Audio and MIDI' '' 3 2 '' 0
 $i=0
 $ddf=@('.OPTION EXPLICIT','.Set CabinetNameTemplate=payload.cab','.Set DiskDirectoryTemplate=.','.Set CompressionType=MSZIP','.Set Cabinet=on','.Set Compress=on','.Set MaxDiskSize=0','.Set MaxCabinetSize=0','.Set MaxDiskFileCount=0')
 foreach($asset in $assets){
@@ -93,6 +93,8 @@ foreach($asset in $assets){
   Add-Row Shortcut Panel ProgramMenuFolder 'NGCTRL|0404 NG Control Panel' $component "[#$key]" '' '' '' '' '' 1 Native
  }
  if($asset.id -eq 'Bridge'){
+  Add-Row Shortcut MidiOn ProgramMenuFolder 'NGMIDI|0404 NG MIDI - Start' $component "[#$key]" '--midi' '' '' '' '' 1 Native
+  Add-Row Shortcut MidiOff ProgramMenuFolder 'NGMIDIO|0404 NG MIDI - Stop' $component "[#$key]" '--stop-midi' '' '' '' '' 1 Native
   Add-Row Shortcut AudioOn ProgramMenuFolder 'NGSTART|0404 NG Windows Audio - Start' $component "[#$key]" '--background' '' '' '' '' 1 Native
   Add-Row Shortcut AudioOff ProgramMenuFolder 'NGSTOP|0404 NG Windows Audio - Stop' $component "[#$key]" '--stop' '' '' '' '' 1 Native
  }

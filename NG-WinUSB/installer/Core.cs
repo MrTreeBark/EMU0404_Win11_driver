@@ -90,7 +90,7 @@ sealed partial class Setup {
   CheckOwnership(code,digital,audio);
   if(!remove&&audio)Require(BridgeDependency(),"Für Windows-Audio wird usbip-win2 benötigt.");
   if(code!=null)foreach(string proc in new[]{"emu_windows","emu0404_hub","EMU0404Panel","emu0404_calibrate"})
-   Require(Process.GetProcessesByName(proc).Length==0,"Bitte alle 0404-Anwendungen und Windows-Audio beenden.");
+   Require(Process.GetProcessesByName(proc).Length==0,"Bitte alle 0404-Anwendungen, Windows-Audio und MIDI beenden.");
   Test();
   var temp=Path.Combine(Path.GetTempPath(),"0404-"+Guid.NewGuid().ToString("N")+".msi");
   try{

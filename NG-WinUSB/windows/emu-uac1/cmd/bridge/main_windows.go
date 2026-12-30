@@ -21,6 +21,7 @@ import (
 )
 
 var usbipExe = filepath.Join(os.Getenv("ProgramFiles"), "USBip", "usbip.exe")
+
 const host = "127.0.0.1"
 const port = "32404"
 
@@ -97,6 +98,9 @@ func run() error {
 	state := filepath.Join(root, "EMU0404NG")
 	if err = os.MkdirAll(state, 0700); err != nil {
 		return err
+	}
+	if len(os.Args) == 2 && (os.Args[1] == "--midi" || os.Args[1] == "--stop-midi") {
+		return midiMain(state, os.Args[1] == "--stop-midi")
 	}
 	stop := filepath.Join(state, "stop")
 	if len(os.Args) == 2 && os.Args[1] == "--stop" {

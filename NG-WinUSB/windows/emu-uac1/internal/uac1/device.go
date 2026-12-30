@@ -50,6 +50,7 @@ func ParseSetup(b []byte) (SetupPacket, error) {
 }
 
 type Device struct {
+	MIDI         MIDIPort
 	TraceCapture func([]byte)
 	Wake         func()
 	tick         chan struct{}
@@ -101,6 +102,9 @@ func (d *Device) HandleControl(setup SetupPacket, out []byte) (data []byte, stat
 	d.mu.Lock()
 	defer d.mu.Unlock()
 
+	if d.MIDI != nil {
+		return d.midiControl(setup)
+	}
 	standard := setup.RequestType&0x60 == 0x00
 	if standard {
 		switch setup.Request {

@@ -28,6 +28,14 @@ if(!$PackageOnly){
   ctest --test-dir $b -C Release --output-on-failure --timeout 30 | Tee-Object "$work\test-$arch.txt"
   Assert-Tool ctest
  }
+ # Cross-bitness handoff on an isolated test namespace and fake USB pipes.
+ foreach($pair in @(@($x,$y),@($y,$x))){
+  $token=[Guid]::NewGuid().ToString("N")
+  $owner=Start-Process -FilePath "$($pair[0])\midi_test.exe" -ArgumentList '--owner',$token -WindowStyle Hidden -PassThru
+  & "$($pair[1])\midi_test.exe" --client $token
+  if(!$owner.WaitForExit(8000) -or $owner.ExitCode -ne 0 -or $LASTEXITCODE){throw 'Cross-architecture MIDI IPC failed'}
+  'PASS MIDI cross-architecture'
+ }
  $panel="$x\EMU0404Panel.exe"
  & "$framework\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /utf8output /codepage:65001 /warnaserror+ "/out:$panel" "/resource:$n\mixer\Window.xaml,Window.xaml" @wpf "$work\Version.cs" "$n\mixer\Panel.cs"
  Assert-Tool panel
@@ -39,6 +47,12 @@ if(!$PackageOnly){
  Assert-Tool Go
  & $Go -C $src test -count=1 -p 2 ./... | Tee-Object "$work\go-test.txt"
  Assert-Tool 'go test'
+ $beforeTest=$env:EMU_MIDI_FIXTURE
+ try{
+  $env:EMU_MIDI_FIXTURE=$x
+  & $Go -C $src test -timeout 30s -count=1 -run '^TestMIDINativeFixture$' -v ./cmd/bridge | Tee-Object "$work\go-midi-native.txt"
+  Assert-Tool 'MIDI native boundary'
+ }finally{$env:EMU_MIDI_FIXTURE=$beforeTest}
  & $Go -C $src vet ./...
  Assert-Tool 'go vet'
  & $Go -C $src build -p 2 -trimpath -buildvcs=false -ldflags '-H=windowsgui' -o "$x\emu_windows.exe" ./cmd/bridge

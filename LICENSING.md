@@ -24,6 +24,6 @@ Die [GPLv3, Abschnitte 4 bis 6](https://gcc.gnu.org/onlinedocs/libstdc%2B%2B/man
 
 - Nur den freigegebenen Quellbaum und die daraus erzeugten Pakete verwenden. Ausgeschlossen sind Creative-Pakete, Firmware, Kernel-Treiber, Soundbibliotheken, DAW-Dateien, private Kalibrierungen, Geräteinstanzen, Protokolle und Dumps. Auch der alte AudioNG-Kerneltreiber, ACX-Beispielcode und r8brain werden für diesen Build nicht eingebunden.
 - Projektname und Kennzeichnung als unabhängige Community-Arbeit prüfen. Keine Aussagen über eine Zertifizierung durch Creative, Microsoft oder Steinberg. Signierung und Lizenz sind verschiedene Fragen. Das Setup ist unsigniert.
-- Die virtuelle USB-Kennung FFFF:E404 ist eine lokale experimentelle Kennung. Vor einer breiten Freigabe Konflikte und die Berechtigung für die verwendete Kennung klären.
+- Die virtuellen USB-Kennungen FFFF:E404 für Audio und FFFF:E405 für MIDI sind experimentell. Vor einer breiten Freigabe Konflikte und die Berechtigung für die verwendeten Kennungen klären.
 - Quellarchiv neu extrahieren, auf einem zweiten Rechner bauen und Installation sowie Entfernung mit und ohne Windows-Brücke prüfen. Vor Freigabe besonders Gerätebindung, Standby, Hotplug und Windows-Standardgeräte dokumentieren.
 - Den geprüften Commit taggen und die exakten Quellen zusammen mit dem daraus gebauten Windows-Paket bereitstellen. Keine persönlichen Messwerte in den Standardzustand übernehmen.

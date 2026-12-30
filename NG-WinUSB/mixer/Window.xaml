@@ -46,6 +46,9 @@
    <TextBlock Text="USB" FontSize="14" Foreground="#B0C0CE" VerticalAlignment="Center" FontWeight="SemiBold"/>
    <Button x:Name="Diagnostics" Content="Diagnose" Padding="14,6" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"/>
    <Button x:Name="Refresh" Content="Auslesen" Padding="14,6" DockPanel.Dock="Right" Margin="16,0,0,0" VerticalAlignment="Center"/>
+   <Border Background="#1B2830" Padding="8,5" Width="110" CornerRadius="4" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0,0,0">
+    <TextBlock x:Name="Midi" HorizontalAlignment="Center" Text="MIDI" Foreground="#A1B3C0" FontSize="13" FontWeight="SemiBold"/>
+   </Border>
    <TextBlock x:Name="Status" Foreground="#67E2BD" Text="Gerät wird geprüft" FontWeight="SemiBold" DockPanel.Dock="Right" VerticalAlignment="Center"/>
   </DockPanel>
   <Grid Grid.Row="1" Margin="15,0,15,12">

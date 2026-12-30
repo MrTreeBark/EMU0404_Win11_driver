@@ -26,7 +26,7 @@ sealed partial class Setup {
   Find<TextBlock>("TitleLine").Text=blocked?"Installation nicht möglich":maintenance?"Komponenten verwalten":update?"0404 NG aktualisieren":"Komponenten auswählen";
   Find<TextBlock>("Plan").Text="Das Setup installiert die Software für alle Benutzer. Die USB-Zuordnung mit WinUSB und persönliche Einstellungen bleiben erhalten.";
   Find<TextBlock>("Note").Text=state.reason??"Bitte vor dem Start alle 0404-Anwendungen schließen.";
-  Find<TextBlock>("WdmHint").Text=state.dependency?"Ein- und Ausgang für Windows-Apps":"Benötigt separat installiertes usbip-win2";
+  Find<TextBlock>("WdmHint").Text=state.dependency?"Audio und MIDI separat im Startmenü starten":"Benötigt separat installiertes usbip-win2";
   Find<CheckBox>("Digital").IsChecked=state.digital;
   Find<CheckBox>("Wdm").IsChecked=state.audio;
   Find<CheckBox>("Wdm").IsEnabled=state.dependency||state.audio;
@@ -50,7 +50,7 @@ sealed partial class Setup {
    done=true;
    Find<TextBlock>("TitleLine").Text=remove?"0404 NG wurde entfernt":"Einrichtung abgeschlossen";
    Find<TextBlock>("Plan").Text=remove?"Persönliche Einstellungen und USB-Zuordnung bleiben erhalten.":"Das Control Panel befindet sich im Startmenü. Die E-MU benötigt die separate WinUSB-Zuordnung.";
-   note.Text=reboot?"Windows benötigt einen Neustart.":(!remove&&audio)?"Windows-Audio bei Bedarf im Startmenü starten.":"Du kannst das Fenster schließen.";
+   note.Text=reboot?"Windows benötigt einen Neustart.":(!remove&&audio)?"Windows-Audio und MIDI im Startmenü getrennt starten.":"Du kannst das Fenster schließen.";
    Find<Button>("Remove").Visibility=Find<Button>("Cancel").Visibility=Find<Border>("Options").Visibility=Visibility.Collapsed;
    Find<Button>("Action").Content="Fertig";
   }catch(Exception e){note.Text=e.Message;}

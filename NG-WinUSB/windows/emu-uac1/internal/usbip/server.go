@@ -32,6 +32,7 @@ type Server struct {
 	urbCount  atomic.Uint64
 	ready     chan struct{}
 	readyOnce sync.Once
+	handlers  sync.WaitGroup
 }
 
 func NewServer(address string, devices []*uac1.Device, logger *log.Logger) *Server {
@@ -74,9 +75,13 @@ func (s *Server) Serve(ctx context.Context) error {
 			_ = tcp.SetKeepAlive(true)
 			_ = tcp.SetKeepAlivePeriod(15 * time.Second)
 		}
-		go s.handleConnection(ctx, conn)
+		s.handlers.Add(1)
+		go func(c net.Conn) { defer s.handlers.Done(); s.handleConnection(ctx, c) }(conn)
 	}
 }
+
+// Only after Serve returns. Never unload the MIDI DLL with a live URB.
+func (s *Server) Join() { s.handlers.Wait() }
 
 func (s *Server) handleConnection(ctx context.Context, conn net.Conn) {
 	defer conn.Close()
@@ -153,6 +158,9 @@ func (s *Server) writeDeviceList(w io.Writer) error {
 			{0x01, 0x02, 0x00, 0}, // AudioStreaming playback
 			{0x01, 0x02, 0x00, 0}, // AudioStreaming capture
 		}
+		if d.MIDI != nil {
+			interfaces = [][4]byte{{1, 1, 0, 0}, {1, 3, 0, 0}}
+		}
 		for _, iface := range interfaces {
 			if err := writeAll(w, iface[:]); err != nil {
 				return err
@@ -182,9 +190,9 @@ func writeUSBDevice(w io.Writer, d *uac1.Device) error {
 		binary.LittleEndian.Uint16(dev[10:12]),
 		binary.LittleEndian.Uint16(dev[12:14]),
 		dev[4], dev[5], dev[6],
-		uint8(1), // active configuration
-		dev[17],  // configurations
-		uint8(3), // interfaces
+		uint8(1),                // active configuration
+		dev[17],                 // configurations
+		d.Descriptors.Config[4], // interfaces
 	}
 	for _, field := range fields {
 		if err := binary.Write(w, binary.BigEndian, field); err != nil {
@@ -276,11 +284,13 @@ func (c *connectionState) removePending(sequence uint32) {
 func (c *connectionState) cancelPending(sequence uint32) bool {
 	c.mu.Lock()
 	cancel := c.pending[sequence]
+	if cancel != nil {
+		cancel()
+	}
 	c.mu.Unlock()
 	if cancel == nil {
 		return false
 	}
-	cancel()
 	return true
 }
 
@@ -353,6 +363,12 @@ func (s *Server) handleURBs(ctx context.Context, r *bufio.Reader, w io.Writer, d
 
 			// Control traffic is deliberately serialized. Descriptor and state
 			// requests on endpoint zero must retain USB ordering during enumeration.
+			if device.MIDI != nil && basic.Endpoint != 0 {
+				if !state.queueMIDI(urbCtx, tails, device, submit) {
+					return
+				}
+				continue
+			}
 			if basic.Endpoint == 0 || !submit.req.IsIsochronous() {
 				if err := s.processSubmit(urbCtx, state, device, submit); err != nil {
 					s.Logger.Printf("%s SUBMIT seq=%d failed: %v", device.BusID, basic.Sequence, err)

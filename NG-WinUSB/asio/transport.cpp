@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "stream_setup.h"
+#include "midi_usb.h"
 #include "session.h"
 #include "lifecycle.h"
 #ifdef EMU_PANEL
@@ -261,6 +262,16 @@ bool EmusbkEngine::present(char* message) {
 #if defined(EMU_PANEL) && !defined(EMU_HUB) && defined(_WIN64)
 // Peak-only view. 0 poll, 1 read, 2/3 limiter, 4/5 digital format,
 // 6/7 clock, 8..11 idle sample rate, 12 clear over flags.
+// Read the per-session MIDI counters only. No device handle or MIDI start.
+extern "C" __declspec(dllexport) int WINAPI EmuMidiState(DWORD* counts,int count){
+    if(!counts || count!=3)return -1;
+    std::fill(counts,counts+3,0ul);
+    try{
+        midi0404::Names names;
+        midi0404::Channel port(names);
+        return port.status(counts);
+    }catch(...){return -1;}
+}
 extern "C" __declspec(dllexport) int WINAPI EmuPanelState(int action,LONG* result,int count){
     if(!result || (count!=26 && count!=31) || action<0 || action>15)return -1;
     std::fill(result,result+count,0L);
@@ -307,6 +318,7 @@ extern "C" __declspec(dllexport) int WINAPI EmuPanelState(int action,LONG* resul
             return 2;
         }
         if(!action||action==12)return 0;
+        midi0404::Priority priority;
         Device d;d.verbose=false;d.open(path0404());
         if(action>=8)desk::idleRate(d,UCHAR(action>12?action-9:action-8));
         else if(action>=2&&!desk::change(d,action))return -2;
@@ -362,11 +374,14 @@ static void hardware(EmusbkEngine& session
                      , share0404::Link& link
 #endif
                     ) {
+        midi0404::Priority priority;
         Device d;
         d.verbose=false;
         auto endpoint=session.watch?emu0404::path(emu0404::interfaceId,&session.watch->identity):path0404();
         if(session.watch)session.watch->check();
         d.open(endpoint); // exclusive handle also serializes clock.c
+        midi0404::Worker midi;
+        try{midi.begin(&d);}catch(...){/* MIDI is optional. */}
         idle(d);
 #ifdef EMU_PANEL
         d.expectedClock=d.clock(true);
